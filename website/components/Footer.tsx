@@ -134,13 +134,14 @@ export default function Footer() {
           <p>
             Website by{" "}
             <a
-              href="https://seo-kings.co.uk"
+              href="https://seo-kings.co.uk/web-design/painters-decorators/bath/"
               target="_blank"
               rel="noopener noreferrer"
               className="underline underline-offset-2 text-[#e5e3e0] hover:text-white transition-colors"
             >
               SEO Kings
             </a>
+            , Bath decorator websites
           </p>
         </div>
       </div>
