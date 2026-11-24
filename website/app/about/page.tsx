@@ -81,6 +81,9 @@ export default function AboutPage() {
                 <p>
                   Whether you need a <Link href="/services/interior-painting" className="text-accent font-medium hover:text-accent-soft transition-colors">single room refreshed</Link>, a full interior redecoration, or <Link href="/services/exterior-painting" className="text-accent font-medium hover:text-accent-soft transition-colors">exterior work</Link>, I&apos;m happy to quote and advise. I offer free, no-obligation quotes and can work around your schedule where possible.
                 </p>
+                <p>
+                  My website was designed and built by <a href="https://seo-kings.co.uk/web-design/bath/" className="text-accent font-medium hover:text-accent-soft transition-colors">SEO Kings</a>, a family-run web design studio in Keynsham, who also look after how I show up on Google across Bath.
+                </p>
               </div>
               <div className="mt-6 flex flex-wrap gap-4">
                 <Link
