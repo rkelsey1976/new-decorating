@@ -9,18 +9,32 @@ import { REVIEWS } from "@/lib/reviews";
 /** Canonical entity ID – use this same @id everywhere so Google merges all references into one entity */
 export const ORGANIZATION_ID = `${SITE_URL}#organization`;
 
-/** Cities/towns and regions for areaServed and serviceArea (AdministrativeArea for local SEO). */
+/**
+ * Cities/towns and regions for areaServed and serviceArea (AdministrativeArea for local SEO).
+ * Mirrors the 20 service areas on the Google Business Profile (set 7 Dec 2026), plus the three regions.
+ * Change both together.
+ */
 const AREA_NAMES = [
   "Bath",
+  "Twerton",
+  "Weston",
+  "Larkhall",
+  "Odd Down",
+  "Widcombe",
+  "Combe Down",
+  "Bathford",
+  "Batheaston",
   "Keynsham",
-  "Midsomer Norton",
+  "Saltford",
+  "Bitton",
+  "Paulton",
+  "Peasedown St John",
   "Radstock",
-  "Trowbridge",
-  "Chippenham",
-  "Rode",
-  "Melksham",
+  "Midsomer Norton",
   "Bradford on Avon",
-  "Frome",
+  "Trowbridge",
+  "Melksham",
+  "Chippenham",
   "Bath and North East Somerset",
   "Wiltshire",
   "Somerset",
@@ -52,16 +66,16 @@ export function getProfessionalServiceSchema(): object {
     image: `${SITE_URL}/exterior-painting-in-bath.png`,
     priceRange: "$$",
     areaServed: areaServed(),
+    // Service-area business: the street address is hidden on Google, so no street or postcode here.
+    // Map point is Twerton (area level, matches AREA_GEO.twerton), not the home address.
     geo: {
       "@type": "GeoCoordinates",
-      latitude: 51.3811,
-      longitude: -2.359,
+      latitude: 51.3786,
+      longitude: -2.3992,
     },
     address: {
       "@type": "PostalAddress",
-      streetAddress: "23 Dominion Rd, Twerton",
       addressLocality: "Bath",
-      postalCode: "BA2 1DW",
       addressRegion: "Bath and North East Somerset",
       addressCountry: "GB",
     },
