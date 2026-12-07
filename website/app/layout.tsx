@@ -13,6 +13,8 @@ import { DEFAULT_META_TITLE, SITE_URL } from "@/lib/site";
 import HeadSchema from "@/components/HeadSchema";
 import { getAreaSlugs, getAreaBySlug } from "@/lib/areas-data";
 import { getAreaLocalBusinessSchema, getAreaServiceSchema } from "@/lib/areaSchema";
+import { getAreaRebuild } from "@/lib/area-rebuilds";
+import type { AreaSchemaSet } from "@/components/HeadSchema";
 import { getProfessionalServiceSchema, ORGANIZATION_ID } from "@/lib/professionalServiceSchema";
 
 /*
@@ -84,10 +86,30 @@ const websiteJsonLd = {
 };
 
 /** Area page schemas for head (LocalBusiness + Service + FAQ per slug). Built at load so area JSON-LD is in <head>. */
-const areaSchemasForHead: Record<string, { localBusiness: string; service: string; faq: string | null }> = {};
+const areaSchemasForHead: Record<string, AreaSchemaSet> = {};
 for (const slug of getAreaSlugs()) {
   const area = getAreaBySlug(slug);
   if (!area) continue;
+  // Rebuilt (job-led) area pages: one business site-wide, so no per-area LocalBusiness and no FAQ.
+  // A Service for the area points at the #organization entity, which is output alongside it.
+  if (getAreaRebuild(slug)) {
+    areaSchemasForHead[slug] = {
+      localBusiness: null,
+      service: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": `${SITE_URL}/area/${slug}#service`,
+        name: `Painting and decorating in ${area.name}`,
+        serviceType: "Painting and decorating",
+        provider: { "@id": ORGANIZATION_ID },
+        areaServed: { "@type": "Place", name: area.name },
+        url: `${SITE_URL}/area/${slug}`,
+      }),
+      faq: null,
+      includeOrganization: true,
+    };
+    continue;
+  }
   const localBusiness = JSON.stringify(getAreaLocalBusinessSchema(area, slug));
   const service = JSON.stringify(getAreaServiceSchema(area, slug));
   const faq =

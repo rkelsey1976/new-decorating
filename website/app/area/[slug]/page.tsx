@@ -6,6 +6,8 @@ import GoogleMapEmbed from "@/components/GoogleMapEmbed";
 import AreaFAQ from "@/components/AreaFAQ";
 import { AREA_PAGES, getAreaBySlug, getAreaSlugs } from "@/lib/areas-data";
 import { SERVICE_PAGES } from "@/lib/services";
+import AreaRebuildPage from "@/components/AreaRebuildPage";
+import { getAreaRebuild } from "@/lib/area-rebuilds";
 
 import type { Metadata } from "next";
 
@@ -21,14 +23,17 @@ export async function generateMetadata({ params }: AreaPageProps): Promise<Metad
   const { slug } = await params;
   const area = getAreaBySlug(slug);
   if (!area) return {};
+  const rebuild = getAreaRebuild(slug);
+  const title = rebuild?.metaTitle ?? area.metaTitle;
+  const description = rebuild?.metaDescription ?? area.metaDescription;
 
   return {
-    title: area.metaTitle,
-    description: area.metaDescription,
+    title,
+    description,
     alternates: { canonical: `/area/${area.slug}` },
     openGraph: {
-      title: area.metaTitle,
-      description: area.metaDescription,
+      title,
+      description,
       url: `/area/${area.slug}`,
     },
   };
@@ -40,6 +45,10 @@ export default async function AreaDetailPage({ params }: AreaPageProps) {
   const { slug } = await params;
   const area = getAreaBySlug(slug);
   if (!area) notFound();
+
+  /* Areas with a real job go on the job-led template (lib/area-rebuilds.ts) */
+  const rebuild = getAreaRebuild(slug);
+  if (rebuild) return <AreaRebuildPage area={area} rebuild={rebuild} />;
 
   /* Other areas for cross-links */
   const otherAreas = AREA_PAGES.filter((a) => a.slug !== area.slug);

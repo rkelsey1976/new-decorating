@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 };
 
 const ABOUT_IMAGES = [
-  { src: "/services/interior.jpg", alt: "Interior painting and decorating", label: "Interior", href: "/services/interior-painting" },
-  { src: "/services/preparation.jpg", alt: "Preparation and quality finish", label: "Preparation", href: "/services/preparation-and-repair" },
+  { src: "/gallery/sage-green-bedroom-vaulted-ceiling.webp", alt: "Bedroom painted sage green under a vaulted white ceiling", label: "Interior", href: "/services/interior-painting" },
+  { src: "/gallery/skirting-cut-in-sage-green-wall.webp", alt: "Sage green wall cut in to a white skirting board", label: "Preparation", href: "/services/preparation-and-repair" },
   { src: "/services/exterior.png", alt: "Exterior painting", label: "Exterior", href: "/services/exterior-painting" },
 ];
 
@@ -171,8 +171,8 @@ export default function AboutPage() {
             <div className="rounded-2xl border border-black/8 bg-white overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
               <div className="relative aspect-[2/1] bg-muted/20">
                 <Image
-                  src="/services/wallpaper.jpg"
-                  alt="Get in touch for a free quote"
+                  src="/gallery/cloakroom-botanical-wallpaper-dark-ceiling.webp"
+                  alt=""
                   fill
                   sizes="(max-width: 640px) 100vw, 50vw"
                   className="object-cover"

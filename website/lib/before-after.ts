@@ -34,6 +34,33 @@ const IMG = "/images/before-after";
 const GAL = "/gallery";
 
 export const BEFORE_AFTER_PROJECTS: BeforeAfterProject[] = [
+  // Location not known (WhatsApp photos, Dec 2026): no `location` until Jason confirms it.
+  {
+    id: "living-room-contemporary",
+    title: "Open-plan living room",
+    description:
+      "Walls and display alcoves filled and made good under dust sheets, then finished in a warm taupe around the fire surround.",
+    beforeMain: `${GAL}/living-room-before-repainting.webp`,
+    afterMain: `${GAL}/living-room-repainted-after.webp`,
+    beforeMainAlt: "Open-plan living room under dust sheets with filled walls and alcoves before painting",
+    afterMainAlt: "Open-plan living room with warm taupe walls, display alcoves and a wall-hung fire unit",
+    beforeGrid: [],
+    afterGrid: [],
+  },
+  {
+    id: "bedroom-deep-red",
+    title: "Deep red bedroom",
+    description:
+      "Filled and made good, then two walls of deep red cut in tight to a vaulted white ceiling, the skirting and fitted wardrobes.",
+    beforeMain: `${GAL}/bedroom-deep-red-in-progress.webp`,
+    afterMain: `${GAL}/bedroom-deep-red-walls-after.webp`,
+    beforeMainAlt: "Bedroom wall part-painted in deep red with filler patches still showing on the white wall",
+    afterMainAlt: "Vaulted bedroom with deep red walls, white ceiling and skirting, sliding doors onto the garden",
+    beforeGrid: [`${GAL}/walls-filled-before-painting.webp`],
+    afterGrid: [`${GAL}/bedroom-deep-red-walls-fitted-wardrobes.webp`],
+    beforeGridAlt: ["Bedroom walls with filled patches around sockets and the window reveal"],
+    afterGridAlt: ["Deep red bedroom walls cut in cleanly around white fitted wardrobes"],
+  },
   {
     id: "sash-windows-bath",
     title: "Georgian sash windows",

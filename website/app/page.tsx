@@ -184,8 +184,8 @@ export default function Home() {
               {
                 title: "Interior painting",
                 description: "Walls, ceilings, woodwork — I deliver a flawless finish with quality paints and careful preparation.",
-                image: "/services/interior.jpg",
-                alt: "Interior painting and decorating",
+                image: "/gallery/living-room-repainted-after.webp",
+                alt: "Living room repainted in a warm taupe with display alcoves and a wall-hung fire unit",
                 href: "/services/interior-painting",
               },
               {
@@ -198,8 +198,8 @@ export default function Home() {
               {
                 title: "Wallpaper & feature walls",
                 description: "From subtle textures to bold patterns, I help you create the look you want.",
-                image: "/services/wallpaper.jpg",
-                alt: "Wallpaper and feature walls",
+                image: "/gallery/bedroom-dark-feature-wall-wallpaper.webp",
+                alt: "Bedroom with a dark textured wallpaper feature wall behind the bed",
                 href: "/services/wallpaper-hanging",
               },
               {

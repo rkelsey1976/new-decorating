@@ -4,9 +4,12 @@ import { usePathname } from "next/navigation";
 import ProfessionalServiceSchema from "@/components/ProfessionalServiceSchema";
 
 export type AreaSchemaSet = {
-  localBusiness: string;
+  /** Per-area LocalBusiness (old template only; null on rebuilt pages) */
+  localBusiness: string | null;
   service: string;
   faq: string | null;
+  /** Rebuilt pages: output the site-wide #organization entity that the Service points at */
+  includeOrganization?: boolean;
 };
 
 /**
@@ -33,10 +36,13 @@ export default function HeadSchema({
     if (!area) return null;
     return (
       <>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: area.localBusiness }}
-        />
+        {area.includeOrganization && <ProfessionalServiceSchema schema={orgLocalBusinessSchema} />}
+        {area.localBusiness && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: area.localBusiness }}
+          />
+        )}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: area.service }}

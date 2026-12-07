@@ -32,7 +32,18 @@ export const SERVICE_PAGES: ServicePage[] = [
     heroSubtitle:
       "Transform your home with professional interior painting. Walls, ceilings, woodwork, doors and architraves — all finished to a high standard.",
     image: "/gallery/629379914_122155306700722526_337082109466497239_n.jpg",
-    image2: "/services/interior-2.jpg",
+    image2: "/gallery/bedroom-deep-red-walls-after.webp",
+    image2Alt: "Vaulted bedroom with deep red walls cut in to a white ceiling and skirting",
+    gallery: [
+      {
+        src: "/gallery/hallway-glazed-corridor-repainted.webp",
+        alt: "Long hallway with full-height glazing, pale painted walls and white door frames",
+      },
+      {
+        src: "/gallery/bathroom-sage-walls-grey-door.webp",
+        alt: "Bathroom with sage green walls, grey door and white architrave",
+      },
+    ],
     intro:
       "A fresh coat of paint is one of the simplest ways to transform a room. Whether you need a single bedroom refreshed or a full house repainted, I deliver clean, lasting results with minimal disruption. With over 25 years of experience, I know how to prepare surfaces properly so the finish looks great and lasts for years.",
     extendedIntro:
@@ -215,8 +226,19 @@ export const SERVICE_PAGES: ServicePage[] = [
       "Wallpaper hanging Bath – painter & decorator. Feature walls, full rooms, textured and patterned. 25+ years, free quotes. BANES.",
     heroSubtitle:
       "From subtle textures to bold feature walls, I hang wallpaper with precision for a seamless, professional finish.",
-    image: "/services/wallpaper.jpg",
-    image2: "/services/wallpaper-2.jpg",
+    image: "/gallery/bedroom-dark-feature-wall-wallpaper.webp",
+    image2: "/gallery/bedroom-feature-wall-wallpaper-in-progress.webp",
+    image2Alt: "Bedroom feature wall papered in a grey striated pattern, room still under dust sheets",
+    gallery: [
+      {
+        src: "/gallery/cloakroom-botanical-wallpaper-black-door-frame.webp",
+        alt: "Cloakroom hung with a bold dark botanical wallpaper, door frame painted black",
+      },
+      {
+        src: "/gallery/cloakroom-botanical-wallpaper-dark-ceiling.webp",
+        alt: "Cloakroom with botanical wallpaper, dark painted ceiling and white basin",
+      },
+    ],
     intro:
       "Wallpaper can completely change the feel of a room — whether it's a statement feature wall or a full room in an elegant pattern. Getting wallpaper right requires patience, precision and experience. With over 25 years of decorating behind me, I make sure every strip is straight, every pattern is matched, and every edge is clean.",
     extendedIntro:
@@ -271,8 +293,9 @@ export const SERVICE_PAGES: ServicePage[] = [
       "Preparation & repair Bath – painter & decorator. Filling, sanding, plaster and woodwork repair. 25+ years, free quotes. BANES.",
     heroSubtitle:
       "Good preparation is the foundation of every great paint job. I fill, sand, repair and prime so your finish looks its best and lasts longer.",
-    image: "/services/preparation.jpg",
-    image2: "/services/preparation-2.jpg",
+    image: "/gallery/walls-filled-before-painting.webp",
+    image2: "/gallery/skirting-cut-in-sage-green-wall.webp",
+    image2Alt: "Sage green wall cut in to a white skirting board, oak floor protected",
     intro:
       "The secret to a professional paint finish is what happens before the paint goes on. Cracks, holes, peeling paint, damaged plaster and rough woodwork all need attention first. I take the time to prepare every surface properly — filling, sanding, priming and repairing — so the final finish is smooth, even and long-lasting.",
     extendedIntro:
