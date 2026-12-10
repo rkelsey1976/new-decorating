@@ -15,21 +15,27 @@ export interface BlogArticle {
   image: string;
   imageAlt: string;
   sections: { heading: string; body: string[] }[];
+  /**
+   * Area page slugs (lib/areas-data.ts) this post supports. The post links to
+   * them so the area page, not the post, is the page Google ranks for
+   * "painter and decorator in <area>" searches.
+   */
+  relatedAreas?: string[];
 }
 
 export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: "bath-painter-and-decorator-25-years-local-experience",
-    title: "Bath Painter and Decorator: 25 Years' Experience in the Area",
-    metaTitle: "Bath Painter and Decorator | 25+ Years in BANES | New Decorating",
-    metaDescription:
-      "Bath painter and decorator with 25+ years' experience. Interior, exterior, wallpaper across Bath, Keynsham, Midsomer Norton, Radstock and surrounding areas. Free quotes.",
+    title: "25 Years of Decorating in Bath: What Experience Brings to Your Home",
+    metaTitle: "25 Years of Decorating in Bath: What Experience Brings | New Decorating Blog",
+    metaDescription: "What 25+ years of decorating Bath's period and modern homes has taught Jason at New Decorating about preparation, products and working around you.",
     excerpt:
       "I've been working as a painter and decorator in and around Bath for over 25 years. Here's what that experience means for your project — and the local areas I cover.",
     date: "2026-02-09",
     readTime: "4 min read",
     image: "/jason-working-window.png",
     imageAlt: "New Decorating painter and decorator at work on a window — preparation and painting in Bath and the surrounding area",
+    relatedAreas: ["bath"],
     sections: [
       {
         heading: "25 years of painting and decorating in Bath",
@@ -60,7 +66,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         ],
       },
       {
-        heading: "Get in touch for a free quote",
+        heading: "Thinking about decorating?",
         body: [
           "If you're looking for a reliable painter and decorator in Bath or the surrounding area, I'd be happy to help. Tell me roughly what you need — a single room, a full redecoration, or exterior work — and your location, and I'll arrange a visit to quote.",
           "You can get in touch via my contact page or by phone. I'll give you a clear, fixed price and honest advice on what's needed. No obligation — just a straightforward quote from someone who's been doing this in your area for over 25 years.",
@@ -71,7 +77,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: "why-preparation-is-the-most-important-part-of-decorating",
     title: "Why Preparation Is the Most Important Part of Decorating",
-    metaTitle: "Why Preparation Is Key to a Great Paint Finish | Painter & Decorator Bath | New Decorating",
+    metaTitle: "Why Preparation Is Key to a Great Paint Finish | New Decorating Blog",
     metaDescription:
       "Why preparation is key to a great paint finish. Filling, sanding and priming – explained by a Bath decorator. 25+ years. Free quotes.",
     excerpt:
@@ -114,7 +120,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: "how-to-choose-the-right-paint-colour",
     title: "How to Choose the Right Paint Colour for Your Room",
-    metaTitle: "How to Choose the Right Paint Colour | Painter & Decorator Bath | New Decorating",
+    metaTitle: "How to Choose the Right Paint Colour | New Decorating Blog",
     metaDescription:
       "How to choose the right paint colour for your room. Lighting, room size and furnishings. Tips from a Bath decorator. 25+ years.",
     excerpt:
@@ -164,7 +170,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: "interior-vs-exterior-paint-what-you-need-to-know",
     title: "Interior vs Exterior Paint: What You Need to Know",
-    metaTitle: "Interior vs Exterior Paint Explained | Painter & Decorator Bath | New Decorating",
+    metaTitle: "Interior vs Exterior Paint Explained | New Decorating Blog",
     metaDescription:
       "Interior vs exterior paint – what you need to know. Types, finishes and when to use each. Bath painter & decorator. 25+ years.",
     excerpt:
@@ -214,7 +220,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: "how-to-prepare-your-home-for-a-decorator",
     title: "How to Prepare Your Home for a Decorator",
-    metaTitle: "How to Prepare Your Home for a Decorator | Painter & Decorator Bath | New Decorating",
+    metaTitle: "How to Prepare Your Home for a Decorator | New Decorating Blog",
     metaDescription:
       "How to prepare your home for a decorator. Practical tips for a smooth job. Bath painter & decorator. 25+ years, free quotes.",
     excerpt:
@@ -263,16 +269,16 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     slug: "decorating-in-widcombe-and-twerton-two-bath-neighbourhoods",
-    title: "Decorating in Widcombe and Twerton: Two Bath Neighbourhoods, Different Characters",
-    metaTitle: "Painter & Decorator Widcombe & Twerton | Bath Neighbourhoods | New Decorating",
-    metaDescription:
-      "What it's like decorating in Widcombe and Twerton — two Bath neighbourhoods with different character. Painter & decorator in both areas. 25+ years, free quotes.",
+    title: "Georgian Terraces vs 1930s Semis: Decorating Homes in Widcombe and Twerton",
+    metaTitle: "Georgian Terraces vs 1930s Semis: How the Decorating Differs | New Decorating Blog",
+    metaDescription: "How decorating a Georgian terrace in Widcombe differs from a 1930s semi in Twerton: surfaces, preparation, paints and the jobs people ask for.",
     excerpt:
       "Widcombe and Twerton are both part of Bath, but they feel different — and the decorating jobs I do in each reflect that. Here's a local decorator's view of both neighbourhoods.",
     date: "2026-02-12",
     readTime: "4 min read",
     image: "/services/interior.jpg",
     imageAlt: "Interior painting and decorating in Bath — quality finishes for period and modern homes in Widcombe, Twerton and across BANES",
+    relatedAreas: ["widcombe", "twerton"],
     sections: [
       {
         heading: "Two corners of Bath — and why I'm writing about both",
@@ -303,7 +309,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         ],
       },
       {
-        heading: "Getting a quote in Widcombe or Twerton",
+        heading: "Thinking about decorating?",
         body: [
           "Tell me roughly what you need — a single room, a full redecoration, exterior work, or something else — and where you are. I'll confirm I cover your postcode and, where it makes sense, come and quote in person so you get a fixed price and clear advice.",
           "You can reach me via my contact page or by phone. Free quote, no obligation — just straightforward advice from someone who's been decorating in Widcombe, Twerton and across Bath for over 25 years.",
@@ -312,189 +318,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
   },
   {
-    slug: "painter-and-decorator-in-keynsham-what-to-expect",
-    title: "Painter & Decorator in Keynsham: What to Expect",
-    metaTitle: "Painter & Decorator in Keynsham (BS31) | New Decorating",
-    metaDescription:
-      "What to expect when hiring a painter and decorator in Keynsham. Interior, exterior, wallpaper. 25+ years, free quotes. Keynsham, Saltford, Bitton.",
-    excerpt:
-      "Keynsham sits between Bath and Bristol with a mix of period homes and new builds. Here's what to expect when you hire a painter and decorator in Keynsham — and how to get a free quote.",
-    date: "2026-02-13",
-    readTime: "3 min read",
-    image: "/services/interior.jpg",
-    imageAlt: "Interior painting and decorating in Keynsham and BANES — quality finishes for local homes",
-    sections: [
-      {
-        heading: "Why use a painter and decorator in Keynsham who knows the area?",
-        body: [
-          "Keynsham (BS31) has a mix of Victorian and inter-war housing, newer estates, and character homes on the High Street and in the surrounding villages. A decorator who works in Keynsham regularly will know the common property types, access and parking, and how to get the best finish on the surfaces you have.",
-          "I've been painting and decorating in Keynsham and the surrounding area for years. I cover Saltford, Whitchurch, Bitton, Charlton and the rest of the BS31 area, and I'm happy to quote in person so you get a fixed price and clear advice.",
-        ],
-      },
-      {
-        heading: "What I offer in Keynsham — interior, exterior, wallpaper",
-        body: [
-          "I offer a full range of painting and decorating: interior painting (walls, ceilings, woodwork, doors), exterior painting (walls, windows, doors, fascias), wallpaper hanging and stripping, and preparation and repair. Whether you need a single room, a full redecoration, or exterior work, I quote each job individually so you know the cost upfront.",
-          "I use quality paints from brands I trust and I'm happy to work with paints you've chosen yourself. Every job gets proper preparation so the finish looks good and lasts.",
-        ],
-      },
-      {
-        heading: "Getting a free quote in Keynsham",
-        body: [
-          "Tell me roughly what you need and your postcode (BS31 or nearby). I'll confirm I cover your area and, where it makes sense, come and quote in person. You'll get a fixed price and honest advice on what's needed — no obligation.",
-          "You can get in touch via my contact page or by phone. I'll get back to you within a day or two and arrange a visit to quote. Free quote, no obligation — just straightforward service from a painter and decorator who knows Keynsham.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "painter-and-decorator-in-widcombe-bath-what-to-expect",
-    title: "Painter & Decorator in Widcombe, Bath: What to Expect",
-    metaTitle: "Painter & Decorator in Widcombe, Bath | New Decorating",
-    metaDescription:
-      "What to expect when hiring a painter and decorator in Widcombe, Bath. Period homes, interior, exterior, wallpaper. 25+ years, free quotes.",
-    excerpt:
-      "Widcombe is one of Bath's most sought-after neighbourhoods, with Georgian terraces, Victorian villas and period cottages. Here's what to expect when you hire a painter and decorator in Widcombe — and how to get a free quote.",
-    date: "2026-02-19",
-    readTime: "3 min read",
-    image: "/services/interior.jpg",
-    imageAlt: "Interior painting and decorating in Widcombe, Bath — quality finishes for period and modern homes",
-    sections: [
-      {
-        heading: "Why use a painter and decorator in Widcombe who knows the area?",
-        body: [
-          "Widcombe has a strong village feel even though it's minutes from the city centre. A lot of the housing is period: Georgian and Victorian terraces, cottages, and houses with sash windows, original cornices, and lime plaster. Many are listed or in conservation areas, so the approach has to be sympathetic — the right products, careful preparation, and finishes that suit the building.",
-          "I've been painting and decorating in Widcombe and the surrounding Bath area for over 25 years. I know the property types, the practical side of access and parking on Widcombe Hill and the valley, and how to get the best finish on Bath stone, render and period woodwork.",
-        ],
-      },
-      {
-        heading: "What I offer in Widcombe — interior, exterior, wallpaper",
-        body: [
-          "I offer a full range of painting and decorating: interior painting (walls, ceilings, woodwork, doors, sash windows), exterior painting (Bath stone, render, windows, doors, fascias), wallpaper hanging and stripping, and preparation and repair. I'm often asked for heritage colours (Farrow & Ball, Little Greene and similar) and woodwork that needs careful filling and sanding.",
-          "Whether you need a single room, a full redecoration, or exterior work, I quote each job individually so you know the cost upfront. Every job gets proper preparation so the finish looks good and lasts.",
-        ],
-      },
-      {
-        heading: "Getting a free quote in Widcombe",
-        body: [
-          "Tell me roughly what you need and your postcode. I'll confirm I cover your street and, where it makes sense, come and quote in person. You'll get a fixed price and honest advice on what's needed — no obligation.",
-          "You can get in touch via my contact page or by phone. Free quote, no obligation — just straightforward advice from a painter and decorator who's been working in Widcombe and across Bath for over 25 years.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "painter-and-decorator-in-odd-down-bath-what-to-expect",
-    title: "Painter & Decorator in Odd Down, Bath: What to Expect",
-    metaTitle: "Painter & Decorator in Odd Down, Bath | New Decorating",
-    metaDescription:
-      "What to expect when hiring a painter and decorator in Odd Down, Bath. Interior, exterior, wallpaper. 25+ years, free quotes.",
-    excerpt:
-      "Odd Down is a well-established area in south Bath with 1930s semis, post-war housing and newer developments. Here's what to expect when you hire a painter and decorator in Odd Down — and how to get a free quote.",
-    date: "2026-02-19",
-    readTime: "3 min read",
-    image: "/services/interior.jpg",
-    imageAlt: "Interior painting and decorating in Odd Down, Bath — quality finishes for local homes",
-    sections: [
-      {
-        heading: "Why use a painter and decorator in Odd Down who knows the area?",
-        body: [
-          "Odd Down is in south Bath with a mix of 1930s semis, post-war housing and newer developments. A decorator who works here regularly will know the common property types, typical surfaces (pebbledash, render, older plaster) and how to get the best finish.",
-          "I've been painting and decorating in Odd Down and the surrounding Bath area for over 25 years. I cover the full range of homes you find here and I'm happy to quote in person so you get a fixed price and clear advice.",
-        ],
-      },
-      {
-        heading: "What I offer in Odd Down — interior, exterior, wallpaper",
-        body: [
-          "I offer a full range of painting and decorating: interior painting (walls, ceilings, woodwork, doors), exterior painting (walls, windows, doors, pebbledash, render), wallpaper hanging and stripping, and preparation and repair. Whether you need a single room, a full redecoration, or exterior work, I quote each job individually so you know the cost upfront.",
-          "I use quality paints and I don't cut corners on preparation — the finish only looks as good as the surface underneath. Every job gets the same attention whether it's a full house or one room.",
-        ],
-      },
-      {
-        heading: "Getting a free quote in Odd Down",
-        body: [
-          "Tell me roughly what you need and your postcode. I'll confirm I cover your area and, where it makes sense, come and quote in person. You'll get a fixed price and honest advice — no obligation.",
-          "You can get in touch via my contact page or by phone. Free quote, no obligation — just straightforward service from a painter and decorator who's been working in Odd Down and across Bath for over 25 years.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "painter-and-decorator-in-weston-bath-what-to-expect",
-    title: "Painter & Decorator in Weston, Bath: What to Expect",
-    metaTitle: "Painter & Decorator in Weston, Bath | New Decorating",
-    metaDescription:
-      "What to expect when hiring a painter and decorator in Weston, Bath. Interior, exterior, wallpaper. 25+ years, free quotes.",
-    excerpt:
-      "Weston is a popular residential area in north-west Bath with Victorian and Edwardian terraces and family homes. Here's what to expect when you hire a painter and decorator in Weston — and how to get a free quote.",
-    date: "2026-02-19",
-    readTime: "3 min read",
-    image: "/services/interior.jpg",
-    imageAlt: "Interior painting and decorating in Weston, Bath — quality finishes for local homes",
-    sections: [
-      {
-        heading: "Why use a painter and decorator in Weston who knows the area?",
-        body: [
-          "Weston has a mix of Victorian and Edwardian terraces, family homes and modern housing. A decorator who works in Weston regularly will know the property types, access and parking, and how to get the best finish on the surfaces you have.",
-          "I've been painting and decorating in Weston and the wider Bath area for over 25 years. I cover the full range of work — full house repaints, single rooms, exterior work — and I'm happy to quote in person so you get a fixed price and clear advice.",
-        ],
-      },
-      {
-        heading: "What I offer in Weston — interior, exterior, wallpaper",
-        body: [
-          "I offer a full range of painting and decorating: interior painting (walls, ceilings, woodwork, doors), exterior painting (walls, windows, doors, fascias), wallpaper hanging and stripping, and preparation and repair. I'm local, tidy and always provide a free quote before starting any job.",
-          "Whether you need a single room or a full redecoration, I quote each job individually. I use quality paints and prepare surfaces properly so the finish looks good and lasts.",
-        ],
-      },
-      {
-        heading: "Getting a free quote in Weston",
-        body: [
-          "Tell me roughly what you need and your postcode. I'll confirm I cover your street and, where it makes sense, come and quote in person. You'll get a fixed price and honest advice — no obligation.",
-          "You can get in touch via my contact page or by phone. Free quote, no obligation — just straightforward service from a painter and decorator who's been working in Weston and across Bath for over 25 years.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "painter-and-decorator-in-lansdown-bath-what-to-expect",
-    title: "Painter & Decorator in Lansdown, Bath: What to Expect",
-    metaTitle: "Painter & Decorator in Lansdown, Bath | New Decorating",
-    metaDescription:
-      "What to expect when hiring a painter and decorator in Lansdown, Bath. Period homes, interior, exterior, wallpaper. 25+ years, free quotes.",
-    excerpt:
-      "Lansdown is an area to the north of Bath with a mix of period homes and character housing. Here's what to expect when you hire a painter and decorator in Lansdown — and how to get a free quote.",
-    date: "2026-02-19",
-    readTime: "3 min read",
-    image: "/services/interior.jpg",
-    imageAlt: "Interior painting and decorating in Lansdown, Bath — quality finishes for period and modern homes",
-    sections: [
-      {
-        heading: "Why use a painter and decorator in Lansdown who knows the area?",
-        body: [
-          "Lansdown sits to the north of Bath with a mix of period homes, larger properties and character housing along Lansdown Road and the approach to the racecourse. Many properties have Bath stone, period features or older surfaces that need a sympathetic approach.",
-          "I've been painting and decorating in Lansdown and the wider Bath area for over 25 years. I'm used to working with the property types you find here and I'm happy to quote in person so you get a fixed price and clear advice.",
-        ],
-      },
-      {
-        heading: "What I offer in Lansdown — interior, exterior, wallpaper",
-        body: [
-          "I offer a full range of painting and decorating: interior painting (walls, ceilings, woodwork, doors), exterior painting (Bath stone, render, windows, doors), wallpaper hanging and stripping, and preparation and repair. I'm experienced with period features and heritage finishes as well as modern interiors.",
-          "Whether you need a single room, a full redecoration, or exterior work, I quote each job individually. Every job gets proper preparation so the finish looks good and lasts.",
-        ],
-      },
-      {
-        heading: "Getting a free quote in Lansdown",
-        body: [
-          "Tell me roughly what you need and your postcode. I'll confirm I cover your area and, where it makes sense, come and quote in person. You'll get a fixed price and honest advice — no obligation.",
-          "You can get in touch via my contact page or by phone. Free quote, no obligation — just straightforward service from a painter and decorator who's been working in Lansdown and across Bath for over 25 years.",
-        ],
-      },
-    ],
-  },
-  {
     slug: "invest-in-bath-jason-new-decorating",
     title: "Invest in Bath: Why I've Built My Business Here",
-    metaTitle: "Invest in Bath | Jason, New Decorating | Painter & Decorator Bath",
+    metaTitle: "Invest in Bath: Why I've Built My Business Here | New Decorating Blog",
     metaDescription:
       "Jason from New Decorating on why he's invested in Bath — running a local painter and decorator business here for over 25 years. Invest in Bath.",
     excerpt:
@@ -503,6 +329,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     readTime: "3 min read",
     image: "/services/interior.jpg",
     imageAlt: "New Decorating — painter and decorator in Bath, investing in the local area",
+    relatedAreas: ["bath"],
     sections: [
       {
         heading: "Why I'm writing this — and why Bath",
@@ -536,16 +363,16 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     slug: "living-in-twerton-bath-painter-decorator-local-knowledge",
-    title: "Living in Twerton: A Painter & Decorator Who Knows the Area",
-    metaTitle: "Painter & Decorator Twerton Bath (BA2) | Local Knowledge | New Decorating",
-    metaDescription:
-      "I live and work in Twerton, Bath. Painter and decorator who knows the area — the streets, the houses, the practical side. Interior, exterior, wallpaper. Free quotes.",
+    title: "Living in Twerton: Local Knowledge That Makes Decorating Easier",
+    metaTitle: "Living in Twerton: Local Knowledge That Makes Decorating Easier | New Decorating Blog",
+    metaDescription: "Jason lives in Twerton. Parking, access, pebbledash and 1930s semis: the local knowledge that helps a decorating job run smoothly.",
     excerpt:
       "I live in Twerton and have been painting and decorating here for years. Here's why that matters — and what you can expect when you hire a decorator who actually knows your neighbourhood.",
     date: "2026-02-16",
     readTime: "4 min read",
     image: "/services/interior.jpg",
     imageAlt: "Painter and decorator in Twerton, Bath — quality finishes for local homes",
+    relatedAreas: ["twerton", "oldfield-park", "southdown"],
     sections: [
       {
         heading: "Why I'm writing about Twerton — I live here",
@@ -629,16 +456,16 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     slug: "areas-we-work-in-bath-painter-decorator",
-    title: "The Areas We Work In: Bath and Its Neighbourhoods",
-    metaTitle: "Areas We Work In Bath | Painter & Decorator Bath | New Decorating",
-    metaDescription:
-      "Painter and decorator across Bath: city centre, Widcombe, Twerton, Larkhall, Combe Down, Odd Down, Bathwick, Weston, Batheaston, Bathford. 25+ years, free quotes.",
+    title: "A Decorator's Guide to Bath's Neighbourhoods and Their Homes",
+    metaTitle: "A Decorator's Guide to Bath's Neighbourhoods and Their Homes | New Decorating Blog",
+    metaDescription: "Georgian terraces, Victorian villas, 1930s semis: what the homes in each Bath neighbourhood are like to decorate, with a link to each local area page.",
     excerpt:
       "From the city centre to Widcombe, Twerton, Larkhall, Combe Down and beyond — here are the Bath areas we work in and what you can expect from a local painter and decorator.",
     date: "2026-02-18",
     readTime: "5 min read",
     image: "/hero-area.jpg",
     imageAlt: "Painter and decorator across Bath and its neighbourhoods — interior and exterior painting, wallpaper, preparation and repair",
+    relatedAreas: ["bath", "widcombe", "twerton", "larkhall", "combe-down", "odd-down", "bathwick", "weston", "batheaston", "bathford", "bathampton"],
     sections: [
       {
         heading: "Bath and the areas we cover",
@@ -686,16 +513,16 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     slug: "areas-we-work-in-peasedown-st-john-somer-valley",
-    title: "Peasedown St John and the Areas Around It: Somer Valley Painting and Decorating",
-    metaTitle: "Peasedown St John & Surrounding Areas | Painter & Decorator Somer Valley | New Decorating",
-    metaDescription:
-      "Painter and decorator in Peasedown St John, Midsomer Norton, Radstock, Paulton, Chilcompton, Westfield, Stratton. Somer Valley. 25+ years, free quotes.",
+    title: "Somer Valley Homes: Stone Cottages, Terraces and What They Need",
+    metaTitle: "Somer Valley Homes: Stone Cottages, Terraces and What They Need | New Decorating Blog",
+    metaDescription: "What homes in Peasedown St John, Midsomer Norton, Radstock and the Somer Valley villages need from a decorator: stone, render, lime plaster and old woodwork.",
     excerpt:
       "Peasedown St John and the villages around it — Midsomer Norton, Radstock, Paulton, Chilcompton, Westfield and Stratton-on-the-Fosse. Here's where we work in the Somer Valley and what you can expect.",
     date: "2026-02-18",
     readTime: "4 min read",
     image: "/hero-area.jpg",
     imageAlt: "Painter and decorator in Peasedown St John and the Somer Valley — interior and exterior painting across the area",
+    relatedAreas: ["peasedown-st-john", "midsomer-norton", "radstock", "paulton", "westfield", "chilcompton", "stratton-on-the-fosse", "writhlington", "kilmersdon"],
     sections: [
       {
         heading: "Peasedown St John and the Somer Valley",
@@ -748,3 +575,16 @@ export function getBlogBySlug(slug: string): BlogArticle | undefined {
 export function getBlogSlugs(): string[] {
   return BLOG_ARTICLES.map((a) => a.slug);
 }
+
+/**
+ * Thin "Painter & Decorator in <area>: What to Expect" posts that duplicated
+ * the area pages (same title tags) and competed with them in Google. Each one
+ * now 301-redirects to its area page (see next.config.ts).
+ */
+export const RETIRED_BLOG_REDIRECTS: Record<string, string> = {
+  "painter-and-decorator-in-keynsham-what-to-expect": "/area/keynsham",
+  "painter-and-decorator-in-widcombe-bath-what-to-expect": "/area/widcombe",
+  "painter-and-decorator-in-odd-down-bath-what-to-expect": "/area/odd-down",
+  "painter-and-decorator-in-weston-bath-what-to-expect": "/area/weston",
+  "painter-and-decorator-in-lansdown-bath-what-to-expect": "/area/lansdown",
+};

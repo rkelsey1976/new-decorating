@@ -5,6 +5,7 @@ import PageHero from "@/components/PageHero";
 import BeforeAfterSlideshow from "@/components/BeforeAfterSlideshow";
 import { BLOG_ARTICLES, getBlogBySlug, getBlogSlugs } from "@/lib/blog";
 import { BEFORE_AFTER_PROJECTS } from "@/lib/before-after";
+import { getAreaBySlug } from "@/lib/areas-data";
 
 import type { Metadata } from "next";
 
@@ -71,6 +72,13 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
     },
   };
 
+  /* Area pages this post supports: linked with "painter and decorator in <area>"
+     anchors so Google treats the area page as the target for local searches */
+  const relatedAreas = (article.relatedAreas ?? [])
+    .map((s) => getAreaBySlug(s))
+    .filter((a): a is NonNullable<typeof a> => Boolean(a));
+  const primaryAreas = relatedAreas.slice(0, 2);
+
   const otherArticles = BLOG_ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 3);
 
   return (
@@ -128,9 +136,44 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
                     />
                   </div>
                 )}
+                {i === 0 && primaryAreas.length > 0 && (
+                  <p className="mt-6 rounded-xl border-l-4 border-accent bg-accent/5 px-5 py-4 text-foreground leading-relaxed">
+                    Looking for a decorator nearby? See my{" "}
+                    {primaryAreas.map((a, k) => (
+                      <span key={a.slug}>
+                        {k > 0 && " and "}
+                        <Link href={`/area/${a.slug}`} className="font-semibold text-accent underline underline-offset-2 hover:text-accent-soft">
+                          painter and decorator in {a.name}
+                        </Link>
+                      </span>
+                    ))}{" "}
+                    {primaryAreas.length > 1 ? "pages" : "page"} for local jobs, reviews and a free quote.
+                  </p>
+                )}
               </section>
             ))}
           </div>
+
+          {/* Local area pages */}
+          {relatedAreas.length > 0 && (
+            <nav aria-label="Local area pages" className="mt-14 rounded-2xl border border-black/8 bg-white p-6 sm:p-8">
+              <h2 className="font-display text-xl font-semibold text-foreground tracking-tight">
+                Painter and decorator near you
+              </h2>
+              <ul className="mt-4 flex flex-wrap gap-3">
+                {relatedAreas.map((a) => (
+                  <li key={a.slug}>
+                    <Link
+                      href={`/area/${a.slug}`}
+                      className="inline-flex items-center gap-1 rounded-lg border border-black/8 bg-background px-4 py-2 text-sm font-medium text-foreground hover:border-accent/30 hover:text-accent transition-all"
+                    >
+                      Painter and decorator in {a.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
 
           {/* Author / CTA card */}
           <div className="mt-14 rounded-2xl bg-accent/10 border border-accent/20 p-6 sm:p-8">
