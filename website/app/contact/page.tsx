@@ -1,6 +1,6 @@
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
-import ContactForm from "@/components/ContactForm";
+import QuoteForm from "@/components/QuoteForm";
 import BrushStroke from "@/components/BrushStroke";
 import { DEFAULT_META_TITLE, GBP_MAPS_URL, SITE_URL } from "@/lib/site";
 
@@ -72,13 +72,13 @@ export default function ContactPage() {
               Request a quote
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-semibold text-foreground mt-2 tracking-tight">
-              Send us a message
+              Get your free quote
             </h2>
             <p className="mt-3 text-muted leading-relaxed">
-              Tell me about your project and I&apos;ll get back to you with a free, no-obligation quote.
+              A few quick answers about the job and I&apos;ll get back to you with a free, no-obligation quote.
             </p>
             <div className="mt-8">
-              <ContactForm />
+              <QuoteForm />
             </div>
           </div>
 

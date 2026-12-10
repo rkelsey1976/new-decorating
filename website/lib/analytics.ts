@@ -1,4 +1,4 @@
-// GA4 event helper, shared by ClickTracking and ContactForm.
+// GA4 event helper, shared by ClickTracking and QuoteForm.
 //
 // Consent-first: GoogleAnalytics always defines window.gtag (Consent Mode v2,
 // default denied), so the gtag function existing is not enough. Events are
