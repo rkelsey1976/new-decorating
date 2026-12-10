@@ -2,7 +2,7 @@
 
 // Conversion tracking for GA4: phone, WhatsApp and email taps, quote-button
 // clicks, and successful contact-form submissions (generate_lead fires from
-// ContactForm.tsx).
+// QuoteForm.tsx).
 //
 // One delegated capture-phase listener on the document, so links added later
 // (new pages, blog posts, components) are tracked without touching them.
