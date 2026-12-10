@@ -82,9 +82,9 @@ export function getAreaLocalBusinessSchema(area: AreaPage, slug: string): object
       ? `Professional painter and decorator in ${area.name}. Serving ${nearbyNames.join(", ")} and the surrounding area${region ? ` in ${region}` : ""}. Interior and exterior painting, wallpaper hanging and preparation & repair.`
       : `Professional painter and decorator in ${area.name}${region ? `, ${region}` : ""}. Interior and exterior painting, wallpaper hanging and preparation & repair.`;
 
-  const postcodeLabel =
-    area.postcodes && area.postcodes.length > 0 ? ` ${area.postcodes.join(", ")}` : "";
-  const areaLocalBusinessName = `Painter and Decorator in ${area.name}${postcodeLabel} | New Decorating`;
+  // Business name must match the Google Business Profile exactly ("New Decorating"). The town and
+  // postcode belong in the description and areaServed, not the name.
+  const areaLocalBusinessName = "New Decorating";
 
   const areaServed: object[] = [
     {
